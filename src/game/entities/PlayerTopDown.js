@@ -17,7 +17,7 @@ const DIRS = { DOWN: 'down', UP: 'up', LEFT: 'left', RIGHT: 'right' };
  */
 export default class PlayerTopDown extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
-    super(scene, x, y, 'player-custom', 0);
+    super(scene, x, y, 'guilherme-frente-1');
 
     scene.add.existing(this);
     scene.physics.add.existing(this);

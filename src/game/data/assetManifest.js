@@ -21,6 +21,22 @@ export const PLAYER_SPRITESHEETS = [
   { key: 'npc-bianca', path: `${BASE}/sprites/EspecialistaMestreBiancaCirilo.png`, frameWidth: 48, frameHeight: 96 },
 ];
 
+/** Frames individuais do sprite do Guilherme (player) — 48x96 px cada. */
+export const GUILHERME_FRAMES = [
+  { key: 'guilherme-frente-1',   path: `${BASE}/sprites/player/guilherme/guilherme_frente_1_48x96.png` },
+  { key: 'guilherme-frente-2',   path: `${BASE}/sprites/player/guilherme/guilherme_frente_2_48x96.png` },
+  { key: 'guilherme-frente-3',   path: `${BASE}/sprites/player/guilherme/guilherme_frente_3_48x96.png` },
+  { key: 'guilherme-costas-1',   path: `${BASE}/sprites/player/guilherme/guilherme_costas_1_48x96.png` },
+  { key: 'guilherme-costas-2',   path: `${BASE}/sprites/player/guilherme/guilherme_costas_2_48x96.png` },
+  { key: 'guilherme-costas-3',   path: `${BASE}/sprites/player/guilherme/guilherme_costas_3_48x96.png` },
+  { key: 'guilherme-esquerda-1', path: `${BASE}/sprites/player/guilherme/guilherme_esquerda_1_48x96.png` },
+  { key: 'guilherme-esquerda-2', path: `${BASE}/sprites/player/guilherme/guilherme_esquerda_2_48x96.png` },
+  { key: 'guilherme-esquerda-3', path: `${BASE}/sprites/player/guilherme/guilherme_esquerda_3_48x96.png` },
+  { key: 'guilherme-direita-1',  path: `${BASE}/sprites/player/guilherme/guilherme_direita_1_48x96.png` },
+  { key: 'guilherme-direita-2',  path: `${BASE}/sprites/player/guilherme/guilherme_direita_2_48x96.png` },
+  { key: 'guilherme-direita-3',  path: `${BASE}/sprites/player/guilherme/guilherme_direita_3_48x96.png` },
+];
+
 export const PORTRAIT_IMAGES = [
   { key: 'portrait-tv-clinica', path: `${BASE}/portraits/tvclinica.png` },
   { key: 'portrait-enrico', path: `${BASE}/portraits/RecepcionistaEnricoPerfil.png` },
@@ -102,6 +118,6 @@ export const COLLECTIBLE_SPRITESHEETS = [
 export function getAllManifestEntries() {
   return {
     spritesheets: [...PLAYER_SPRITESHEETS, ...TILESET_SPRITESHEETS, ...COLLECTIBLE_SPRITESHEETS],
-    images: [...PORTRAIT_IMAGES, ...ARCHITECTURE_IMAGES, ...PROP_IMAGES, ...UI_IMAGES],
+    images: [...PORTRAIT_IMAGES, ...ARCHITECTURE_IMAGES, ...PROP_IMAGES, ...UI_IMAGES, ...GUILHERME_FRAMES],
   };
 }
