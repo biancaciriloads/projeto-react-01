@@ -1,30 +1,4 @@
-const openStaxLayers = {
-  title: 'Anatomy and Physiology 2e — 5.1 Layers of the Skin',
-  organization: 'OpenStax, Rice University',
-  year: '2022',
-  url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin',
-};
-
-const openStaxAccessoryStructures = {
-  title: 'Anatomy and Physiology 2e — 5.2 Accessory Structures of the Skin',
-  organization: 'OpenStax, Rice University',
-  year: '2022',
-  url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin',
-};
-
-const openStaxFunctions = {
-  title: 'Anatomy and Physiology 2e — 5.3 Functions of the Integumentary System',
-  organization: 'OpenStax, Rice University',
-  year: '2022',
-  url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system',
-};
-
-const cdcHandHygiene = {
-  title: 'Guideline for Hand Hygiene in Healthcare Settings',
-  organization: 'Centers for Disease Control and Prevention',
-  year: '2002',
-  url: 'https://www.cdc.gov/infection-control/hcp/hand-hygiene/index.html',
-};
+import { REFERENCES } from './references';
 
 export const easyQuestions = [
   {
@@ -40,7 +14,7 @@ export const easyQuestions = [
     correctOptionId: 'a',
     explanation:
       'A epiderme é a camada epitelial externa. A derme fica abaixo dela; a hipoderme é um tecido associado que se encontra mais profundamente.',
-    reference: openStaxLayers,
+    reference: REFERENCES.openStaxLayers,
   },
   {
     id: 'easy-02',
@@ -55,7 +29,7 @@ export const easyQuestions = [
     correctOptionId: 'b',
     explanation:
       'A epiderme não contém vasos sanguíneos; a derme, mais profunda, é vascularizada e também abriga estruturas como folículos e glândulas.',
-    reference: openStaxLayers,
+    reference: REFERENCES.openStaxLayers,
   },
   {
     id: 'easy-03',
@@ -70,7 +44,7 @@ export const easyQuestions = [
     correctOptionId: 'b',
     explanation:
       'Os melanócitos produzem melanina e estão distribuídos na camada basal da epiderme. A melanina contribui para a pigmentação e ajuda a proteger células epidérmicas contra danos por radiação ultravioleta.',
-    reference: openStaxLayers,
+    reference: REFERENCES.openStaxLayers,
   },
   {
     id: 'easy-04',
@@ -85,7 +59,7 @@ export const easyQuestions = [
     correctOptionId: 'c',
     explanation:
       'O estrato córneo é a porção mais externa da epiderme e contém queratinócitos mortos que são eliminados e substituídos por células vindas das camadas mais profundas.',
-    reference: openStaxLayers,
+    reference: REFERENCES.openStaxLayers,
   },
   {
     id: 'easy-05',
@@ -100,7 +74,7 @@ export const easyQuestions = [
     correctOptionId: 'a',
     explanation:
       'A derme é formada principalmente por tecido conjuntivo denso irregular, que sustenta a pele e contém vasos, nervos, folículos e glândulas.',
-    reference: openStaxLayers,
+    reference: REFERENCES.openStaxLayers,
   },
   {
     id: 'easy-06',
@@ -115,7 +89,7 @@ export const easyQuestions = [
     correctOptionId: 'a',
     explanation:
       'As fibras elásticas permitem que tecidos como a derme se deformem e recuperem parte de sua forma. A sustentação e a resistência à tração dependem principalmente da matriz rica em colágeno.',
-    reference: openStaxLayers,
+    reference: REFERENCES.openStaxLayers,
   },
   {
     id: 'easy-07',
@@ -130,7 +104,7 @@ export const easyQuestions = [
     correctOptionId: 'a',
     explanation:
       'As glândulas sebáceas secretam sebo e geralmente estão associadas a folículos pilosos. As glândulas sudoríparas produzem suor, não sebo.',
-    reference: openStaxAccessoryStructures,
+    reference: REFERENCES.openStaxAccessoryStructures,
   },
   {
     id: 'easy-08',
@@ -145,7 +119,7 @@ export const easyQuestions = [
     correctOptionId: 'a',
     explanation:
       'Quando o suor evapora na superfície da pele, o calor é dissipado para o ambiente, contribuindo para o resfriamento corporal.',
-    reference: openStaxFunctions,
+    reference: REFERENCES.openStaxFunctions,
   },
   {
     id: 'easy-09',
@@ -160,7 +134,7 @@ export const easyQuestions = [
     correctOptionId: 'a',
     explanation:
       'A higiene das mãos antes e depois do contato com o paciente é uma recomendação central para reduzir a transmissão de microrganismos em ambientes de cuidado. O uso de luvas não substitui essa medida.',
-    reference: cdcHandHygiene,
+    reference: REFERENCES.cdcHandHygiene,
   },
   {
     id: 'easy-10',
@@ -175,6 +149,6 @@ export const easyQuestions = [
     correctOptionId: 'a',
     explanation:
       'A camada córnea, com queratina e lipídios intercelulares, participa da barreira cutânea e ajuda a limitar a perda de água e a entrada de agentes externos.',
-    reference: openStaxFunctions,
+    reference: REFERENCES.openStaxFunctions,
   },
 ];

@@ -1,0 +1,68 @@
+export const REFERENCES = {
+  openStaxLayers: {
+    title: 'Anatomy and Physiology 2e — 5.1 Layers of the Skin',
+    organization: 'OpenStax, Rice University',
+    year: '2022',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin',
+  },
+  openStaxAccessoryStructures: {
+    title: 'Anatomy and Physiology 2e — 5.2 Accessory Structures of the Skin',
+    organization: 'OpenStax, Rice University',
+    year: '2022',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin',
+  },
+  openStaxFunctions: {
+    title: 'Anatomy and Physiology 2e — 5.3 Functions of the Integumentary System',
+    organization: 'OpenStax, Rice University',
+    year: '2022',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system',
+  },
+  cdcHandHygiene: {
+    title: 'Guideline for Hand Hygiene in Healthcare Settings',
+    organization: 'Centers for Disease Control and Prevention',
+    year: '2002',
+    url: 'https://www.cdc.gov/infection-control/hcp/hand-hygiene/index.html',
+  },
+  skinAging: {
+    title: 'Discovering the Link between Nutrition and Skin Aging',
+    authors: 'Schagen SK, Zampeli VA, Makrantonaki E, Zouboulis CC',
+    journal: 'Dermato-Endocrinology, 4(3), 298–307',
+    year: '2012',
+    url: 'https://doi.org/10.4161/derm.22876',
+  },
+  glycerolSkin: {
+    title: 'Glycerol and the Skin: Holistic Approach to Its Origin and Functions',
+    authors: 'Fluhr JW, Darlenski R, Surber C',
+    journal: 'British Journal of Dermatology, 159(1), 23–34',
+    year: '2008',
+    url: 'https://doi.org/10.1111/j.1365-2133.2008.08643.x',
+  },
+  retinoidsPhotoaging: {
+    title: 'Cosmetic Retinoid Use in Photoaged Skin: A Review of the Compounds, Their Use and Mechanisms of Action',
+    authors: 'Mambwe B, et al.',
+    journal: 'International Journal of Cosmetic Science, 47(1), 45–57',
+    year: '2025',
+    url: 'https://doi.org/10.1111/ics.13013',
+  },
+  chemicalPeels: {
+    title: 'A Practical Approach to Chemical Peels: A Review of Fundamentals and Step-by-step Algorithmic Protocol for Treatment',
+    authors: 'Soleymani T, Lanoue J, Rahman Z',
+    journal: 'The Journal of Clinical and Aesthetic Dermatology, 11(8), 21–28',
+    year: '2018',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6122508/',
+  },
+  microneedling: {
+    title: 'Microneedling in Dermatology: A Comprehensive Review of Applications, Techniques, and Outcomes',
+    authors: 'Jaiswal S, Jawade S',
+    journal: 'Cureus, 16(9), e70033',
+    year: '2024',
+    url: 'https://doi.org/10.7759/cureus.70033',
+  },
+  electroporation: {
+    title: 'Electroporation: Characteristics and Therapeutic Application of the Method (a Review)',
+    authors: 'Ulashchik VS',
+    journal: 'Voprosy Kurortologii, Fizioterapii i Lechebnoi Fizicheskoi Kultury, 93(4), 66–73',
+    year: '2016',
+    url: 'https://doi.org/10.17116/kurort201646-73',
+  },
+};
