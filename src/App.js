@@ -1,8 +1,9 @@
-import React from 'react';
-import './theme.css';
-import './global.css';
-import AppShell from './components/layout/AppShell';
+import './App.css';
 
 export default function App() {
-  return <AppShell />;
+  return (
+    <main className="app">
+      <h1>Bianca Cirilo — Clínica de Estética</h1>
+    </main>
+  );
 }
