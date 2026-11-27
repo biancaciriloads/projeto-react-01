@@ -133,6 +133,12 @@ export const isValidProgress = (state) => {
   }
   if (
     state.status === 'certificate' &&
+    !calculateResults(state.answers).approved
+  ) {
+    return false;
+  }
+  if (
+    state.status === 'certificate' &&
     (typeof state.certificateName !== 'string' ||
       typeof state.certificateId !== 'string')
   ) {

@@ -10,7 +10,7 @@ export const isValidFullName = (value) => {
 
 export const createCertificateId = (
   completedAt,
-  cryptoApi = globalThis.crypto,
+  cryptoApi = typeof window === 'undefined' ? null : window.crypto,
   random = Math.random,
 ) => {
   const year = new Date(completedAt).getFullYear();

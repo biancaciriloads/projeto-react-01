@@ -74,6 +74,9 @@ export default function CertificatePage({
               <Button disabled={!nameIsValid} type="submit">
                 Baixar certificado em PDF
               </Button>
+              <Button onClick={() => window.print()} type="button" variant="secondary">
+                Imprimir certificado
+              </Button>
               <Button onClick={onBack} type="button" variant="secondary">
                 Voltar ao resultado
               </Button>
