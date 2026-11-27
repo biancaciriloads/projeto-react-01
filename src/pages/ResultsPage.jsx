@@ -1,5 +1,6 @@
 import Button from '../components/ui/Button';
 import SiteHeader from '../components/ui/SiteHeader';
+import AnswerKey from '../components/AnswerKey';
 import { formatPercentage } from '../domain/scoring';
 
 const CONFETTI_COLORS = ['#a45b68', '#b69863', '#e3b8ad', '#d7c59f', '#7f3f4b'];
@@ -25,6 +26,7 @@ function Confetti() {
 
 export default function ResultsPage({
   results,
+  state,
   onCertificate,
   onReset,
 }) {
@@ -124,6 +126,8 @@ export default function ResultsPage({
               </p>
             )}
           </section>
+
+          <AnswerKey state={state} />
 
           <div className="result-actions">
             {results.approved ? (
