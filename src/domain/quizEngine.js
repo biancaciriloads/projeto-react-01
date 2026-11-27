@@ -1,4 +1,6 @@
 import { LEVELS, QUESTIONS_BY_ID } from '../data/questionBanks';
+import { createCertificateId } from './certificate';
+import { calculateResults } from './scoring';
 
 export const shuffle = (items, random = Math.random) => {
   const shuffled = [...items];
@@ -245,6 +247,30 @@ export const quizReducer = (state, action) => {
         levelIndex: state.levelIndex + 1,
         questionIndex: 0,
       };
+
+    case 'OPEN_CERTIFICATE':
+      if (state.status !== 'results' || !calculateResults(state.answers).approved) {
+        return state;
+      }
+      return {
+        ...state,
+        status: 'certificate',
+        certificateName: state.certificateName || '',
+        certificateId:
+          state.certificateId || createCertificateId(state.completedAt),
+      };
+
+    case 'SET_CERTIFICATE_NAME':
+      if (state.status !== 'certificate') {
+        return state;
+      }
+      return { ...state, certificateName: action.name };
+
+    case 'BACK_TO_RESULTS':
+      if (state.status !== 'certificate') {
+        return state;
+      }
+      return { ...state, status: 'results' };
 
     case 'RESET':
       return createHomeState();

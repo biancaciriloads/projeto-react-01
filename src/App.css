@@ -934,7 +934,8 @@
 .certificate-preview-sheet {
   position: relative;
   display: grid;
-  min-height: 390px;
+  min-height: 0;
+  aspect-ratio: 297 / 210;
   align-content: center;
   justify-items: center;
   padding: 42px;
@@ -1242,7 +1243,6 @@
   }
 
   .certificate-preview-sheet {
-    min-height: 350px;
     padding: 32px 22px;
   }
 }

@@ -95,4 +95,44 @@ describe('quiz data and engine', () => {
     expect(Object.keys(state.answers)).toHaveLength(TOTAL_QUESTIONS);
     expect(state.completedAt).toBe('2026-01-01T00:00:00.000Z');
   });
+
+  it('only opens the certificate view when the participant passed', () => {
+    const answers = Object.fromEntries(
+      LEVELS.flatMap((level) =>
+        level.questions.map((question) => [question.id, question.correctOptionId]),
+      ),
+    );
+    const state = {
+      ...createAttempt(() => 0),
+      status: 'results',
+      levelIndex: LEVELS.length - 1,
+      questionIndex: LEVELS[LEVELS.length - 1].questions.length - 1,
+      completedAt: '2026-01-01T00:00:00.000Z',
+      answers,
+    };
+    const rejectedAnswers = { ...answers };
+    const difficultQuestions = LEVELS[LEVELS.length - 1].questions;
+    const finalQuestion = difficultQuestions[difficultQuestions.length - 1];
+    rejectedAnswers[finalQuestion.id] = finalQuestion.options.find(
+      (option) => option.id !== finalQuestion.correctOptionId,
+    ).id;
+    Object.keys(rejectedAnswers)
+      .slice(0, 10)
+      .forEach((questionId) => {
+        const question = QUESTIONS_BY_ID[questionId];
+        rejectedAnswers[questionId] = question.options.find(
+          (option) => option.id !== question.correctOptionId,
+        ).id;
+      });
+
+    expect(quizReducer(state, { type: 'OPEN_CERTIFICATE' }).status).toBe(
+      'certificate',
+    );
+    expect(
+      quizReducer(
+        { ...state, answers: rejectedAnswers },
+        { type: 'OPEN_CERTIFICATE' },
+      ),
+    ).toEqual({ ...state, answers: rejectedAnswers });
+  });
 });
