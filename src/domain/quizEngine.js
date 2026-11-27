@@ -13,6 +13,133 @@ export const shuffle = (items, random = Math.random) => {
 
 export const createHomeState = () => ({ status: 'home' });
 
+export const isValidProgress = (state) => {
+  if (!state || typeof state !== 'object' || Array.isArray(state)) {
+    return false;
+  }
+  if (state.status === 'home') {
+    return true;
+  }
+  if (!['quiz', 'transition', 'results', 'certificate'].includes(state.status)) {
+    return false;
+  }
+  if (
+    !Number.isInteger(state.levelIndex) ||
+    state.levelIndex < 0 ||
+    state.levelIndex >= LEVELS.length ||
+    !Number.isInteger(state.questionIndex) ||
+    !state.questionOrders ||
+    !state.optionOrders ||
+    !state.answers ||
+    typeof state.answers !== 'object' ||
+    Array.isArray(state.answers)
+  ) {
+    return false;
+  }
+
+  const currentLevel = LEVELS[state.levelIndex];
+  if (
+    state.questionIndex < 0 ||
+    state.questionIndex >= currentLevel.questions.length
+  ) {
+    return false;
+  }
+
+  const orderedQuestionIds = [];
+  for (const level of LEVELS) {
+    const order = state.questionOrders[level.id];
+    const expectedIds = level.questions.map((question) => question.id);
+    if (
+      !Array.isArray(order) ||
+      order.length !== expectedIds.length ||
+      new Set(order).size !== expectedIds.length ||
+      order.some((id) => !expectedIds.includes(id))
+    ) {
+      return false;
+    }
+    orderedQuestionIds.push(...order);
+  }
+
+  for (const questionId of orderedQuestionIds) {
+    const question = QUESTIONS_BY_ID[questionId];
+    const optionIds = question.options.map((option) => option.id);
+    const optionOrder = state.optionOrders[questionId];
+    if (
+      !Array.isArray(optionOrder) ||
+      optionOrder.length !== optionIds.length ||
+      new Set(optionOrder).size !== optionIds.length ||
+      optionOrder.some((id) => !optionIds.includes(id))
+    ) {
+      return false;
+    }
+  }
+
+  const requiredAnsweredIds = new Set();
+  for (let index = 0; index < state.levelIndex; index += 1) {
+    LEVELS[index].questions.forEach((question) =>
+      requiredAnsweredIds.add(question.id),
+    );
+  }
+
+  const currentOrder = state.questionOrders[currentLevel.id];
+  const includeCurrentLevelCount =
+    state.status === 'transition'
+      ? currentLevel.questions.length
+      : state.status === 'results' || state.status === 'certificate'
+        ? currentLevel.questions.length
+        : state.questionIndex;
+  currentOrder
+    .slice(0, includeCurrentLevelCount)
+    .forEach((questionId) => requiredAnsweredIds.add(questionId));
+  const allowedAnsweredIds = new Set(requiredAnsweredIds);
+  if (state.status === 'quiz') {
+    allowedAnsweredIds.add(currentOrder[state.questionIndex]);
+  }
+
+  const answerIds = Object.keys(state.answers);
+  if (
+    answerIds.some(
+      (questionId) =>
+        !allowedAnsweredIds.has(questionId) ||
+        !QUESTIONS_BY_ID[questionId].options.some(
+          (option) => option.id === state.answers[questionId],
+        ),
+    )
+  ) {
+    return false;
+  }
+  if (
+    [...requiredAnsweredIds].some(
+      (questionId) => !Object.prototype.hasOwnProperty.call(state.answers, questionId),
+    )
+  ) {
+    return false;
+  }
+
+  if (state.status === 'transition' && state.levelIndex >= LEVELS.length - 1) {
+    return false;
+  }
+  if (state.status === 'results' || state.status === 'certificate') {
+    if (
+      state.levelIndex !== LEVELS.length - 1 ||
+      state.questionIndex !== currentLevel.questions.length - 1 ||
+      !state.completedAt ||
+      Number.isNaN(Date.parse(state.completedAt))
+    ) {
+      return false;
+    }
+  }
+  if (
+    state.status === 'certificate' &&
+    (typeof state.certificateName !== 'string' ||
+      typeof state.certificateId !== 'string')
+  ) {
+    return false;
+  }
+
+  return true;
+};
+
 export const createAttempt = (random = Math.random) => ({
   status: 'quiz',
   levelIndex: 0,
