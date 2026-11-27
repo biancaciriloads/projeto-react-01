@@ -14,6 +14,26 @@ describe('quiz data and engine', () => {
     expect(Object.keys(QUESTIONS_BY_ID)).toHaveLength(35);
   });
 
+  it('keeps every question and answer choice structurally valid', () => {
+    const questions = LEVELS.flatMap((level) =>
+      level.questions.map((question) => ({ ...question, levelId: level.id })),
+    );
+
+    expect(new Set(questions.map((question) => question.id)).size).toBe(35);
+    expect(new Set(questions.map((question) => question.prompt)).size).toBe(35);
+
+    questions.forEach((question) => {
+      const optionIds = question.options.map((option) => option.id);
+
+      expect(question.level).toBe(question.levelId);
+      expect(question.options).toHaveLength(4);
+      expect(new Set(optionIds).size).toBe(4);
+      expect(optionIds.filter((optionId) => optionId === question.correctOptionId)).toHaveLength(1);
+      expect(question.explanation).toBeTruthy();
+      expect(question.reference.url).toMatch(/^https:\/\//);
+    });
+  });
+
   it('shuffles a copy without mutating the question bank', () => {
     const original = ['a', 'b', 'c', 'd'];
     const shuffled = shuffle(original, () => 0);
